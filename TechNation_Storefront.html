@@ -64,12 +64,49 @@
   }
   main {
     max-width: 1220px;
-    margin: 34px auto;
+    margin: 26px auto;
     padding: 0 24px 48px 24px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(8px);
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(224, 79, 13, 0.25);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+  }
+  .filter-tab {
+    background: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 999px;
+    padding: 7px 15px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-tab:hover {
+    border-color: #E04F0D;
+    color: #E04F0D;
+  }
+  .filter-tab.active {
+    background: #E04F0D;
+    color: #FFFFFF;
+    border-color: #E04F0D;
+    box-shadow: 0 4px 10px rgba(224, 79, 13, 0.28);
+  }
+  .filter-tab span {
+    opacity: 0.85;
+    font-weight: 700;
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
     gap: 20px;
   }
   .card {
@@ -86,16 +123,32 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     margin-bottom: 10px;
+  }
+  .pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
   }
   .sku {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 800;
     background: #FFF7ED;
     color: #C2410C;
     border: 1px solid #FDBA74;
-    padding: 3px 9px;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .cat-pill {
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: #F1F5F9;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    padding: 3px 8px;
     border-radius: 6px;
   }
   .price {
@@ -105,7 +158,7 @@
   }
   .card h3 {
     margin: 4px 0 8px 0;
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     line-height: 1.35;
     color: #0F172A;
   }
@@ -146,12 +199,28 @@
   </div>
 </header>
 <main>
-  <div class="grid">
-    <div class="card"><div class="card-top"><span class="sku">TN-CLI-001</span><span class="price">$19.00</span></div><h3>TechNation SQLite WL Guardian</h3><p>Atomic online SQLite WAL checkpointing, integrity verification, index auditing, and compressed rotation backups with zero external dependencies.</p><div class="card-foot"><a href="https://293106186359.gumroad.com/l/technation-sqlite-wal-guardian" target="_blank" rel="noopener" style="background:#E04F0D;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Buy on Gumroad &rarr;</a></div></div><div class="card"><div class="card-top"><span class="sku">TN-FIN-002</span><span class="price">$24.00</span></div><h3>[TN-FIN-002]</h3><p>Deterministic volatility-adjusted position sizing, fractional Kelly scaling, and drawdown circuit-breaker calculator for systematic traders.</p><div class="card-foot"><a href="https://293106186359.gumroad.com/l/technation-atr-position-sizer" target="_blank" rel="noopener" style="background:#E04F0D;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Buy on Gumroad &rarr;</a></div></div><div class="card"><div class="card-top"><span class="sku">TN-SEC-003</span><span class="price">$15.00</span></div><h3>TechNation .env Secret Auditor</h3><p>Zero-dependency local source scanner that detects leaked API tokens, high-entropy keys, UTF-8 BOM anomalies, and syntax errors prior to release.</p><div class="card-foot"><a href="https://293106186359.gumroad.com/l/technation-env-secret-auditor" target="_blank" rel="noopener" style="background:#E04F0D;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Buy on Gumroad &rarr;</a></div></div><div class="card"><div class="card-top"><span class="sku">TN-MCP-004</span><span class="price">$29.00</span></div><h3>TechNation MCP & AI Agent Config Permissions Auditor</h3><p>Offline compliance & least-privilege security scanner for MCP & AI agent configurations. Audits local mcp.json and agent config trees for over-privileged live secret keys, unpinned endpoints, and missing approval gates.</p><div class="card-foot"><a href="https://293106186359.gumroad.com/l/technation-mcp-permission-auditor" target="_blank" rel="noopener" style="background:#E04F0D;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Buy on Gumroad &rarr;</a></div></div><div class="card"><div class="card-top"><span class="sku">TN-API-005</span><span class="price">$24.00</span></div><h3>TechNation Webhook Schema Guard</h3><p>Detect silent API & webhook payload mutations before breaking production pipelines. Infers nested JSON key-type contracts and catches removed keys or scalar type shifts.</p><div class="card-foot"><a href="https://293106186359.gumroad.com/l/technation-webhook-schema-guard" target="_blank" rel="noopener" style="background:#E04F0D;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Buy on Gumroad &rarr;</a></div></div><div class="card"><div class="card-top"><span class="sku">TN-CRON-006</span><span class="price">$19.00</span></div><h3>TechNation CRON Heartbeat Monitor</h3><p>Local SQLite WAL heartbeat tracker that catches silent scheduled-task failures immediately. Tracks SLA intervals, duration drift, and exit codes with zero external SaaS fees.</p><div class="card-foot"><a href="https://293106186359.gumroad.com/l/technation-cron-heartbeat-monitor" target="_blank" rel="noopener" style="background:#E04F0D;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Buy on Gumroad &rarr;</a></div></div><div class="card"><div class="card-top"><span class="sku">TN-DATA-007</span><span class="price">$22.00</span></div><h3>TechNation Zero ETL Data Profiler</h3><p>Instant offline dataset profiling, null-rate diagnostics, and PII redaction CLI. Profiles CSV datasets locally without uploading confidential data to cloud tools.</p><div class="card-foot"><a href="https://293106186359.gumroad.com/l/technation-zero-etl-data-profiler" target="_blank" rel="noopener" style="background:#E04F0D;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Buy on Gumroad &rarr;</a></div></div><div class="card"><div class="card-top"><span class="sku">TN-WEB-008</span><span class="price">$29.00</span></div><h3>TechNation Web Security SEO Auditor</h3><p>Client-ready diagnostic scanner for HTTP security headers, latency, and SEO tags. Audits HSTS, CSP, X-Frame-Options, meta tags, and H1 hierarchy with zero external dependencies.</p><div class="card-foot"><a href="https://293106186359.gumroad.com/l/technation-web-security-seo-auditor" target="_blank" rel="noopener" style="background:#E04F0D;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Buy on Gumroad &rarr;</a></div></div><div class="card"><div class="card-top"><span class="sku">TN-FMS-009</span><span class="price">$34.00</span></div><h3>TechNation Website File Management Security Add-on</h3><p>Drop-in defense module for web file management systems: blocks path-traversal escapes, verifies upload magic-byte signatures, catches embedded webshells/double extensions, and maintains a SQLite WAL SHA-256 tamper-evident file integrity ledger.</p><div class="card-foot"><a href="https://293106186359.gumroad.com/l/technation-web-file-manager-security-addon" target="_blank" rel="noopener" style="background:#E04F0D;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Buy on Gumroad &rarr;</a></div></div><div class="card"><div class="card-top"><span class="sku">TN-SSL-010</span><span class="price">$24.00</span></div><h3>TechNation SSL Certificate Monitor</h3><p>Connects directly via Python ssl/socket to inspect X.509 certificate expiration days, subject alternative names, and TLS protocol versions across domain lists without external dependencies.</p><div class="card-foot"><a href="https://293106186359.gumroad.com/l/technation-ssl-cert-monitor" target="_blank" rel="noopener" style="background:#E04F0D;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Buy on Gumroad &rarr;</a></div></div><div class="card"><div class="card-top"><span class="sku">TN-LOG-011</span><span class="price">$29.00</span></div><h3>TechNation Log Anomaly & Brute-Force IP Extractor</h3><p>Parses Nginx, Apache, and IIS access logs 100% locally to detect path traversal attempts, credential stuffing spikes, and anomalous 401/403/500 surges by source IP.</p><div class="card-foot"><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-log-anomaly-extractor-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card"><div class="card-top"><span class="sku">TN-CAN-012</span><span class="price">$39.00</span></div><h3>TechNation Deterministic Backup Diff & Ransomware Canary Guard</h3><p>Plants cryptographic canary files and computes Shannon byte-entropy + SHA-256 baselines across critical directories, halting backup/cloud-sync jobs immediately if ransomware encryption or mass mutation occurs.</p><div class="card-foot"><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-ransomware-canary-guard-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div>
+  <div class="filter-bar" role="tablist" aria-label="Filter TechNation utilities by category">
+    <button type="button" class="filter-tab active" data-cat="All Tools" onclick="filterTechNation(this, 'All Tools')">All Tools <span>(12)</span></button><button type="button" class="filter-tab" data-cat="Stock Trading" onclick="filterTechNation(this, 'Stock Trading')">Stock Trading <span>(1)</span></button><button type="button" class="filter-tab" data-cat="Security" onclick="filterTechNation(this, 'Security')">Security <span>(6)</span></button><button type="button" class="filter-tab" data-cat="Database & Data" onclick="filterTechNation(this, 'Database & Data')">Database & Data <span>(2)</span></button><button type="button" class="filter-tab" data-cat="Web & DevOps" onclick="filterTechNation(this, 'Web & DevOps')">Web & DevOps <span>(3)</span></button>
+  </div>
+  <div class="grid" id="productGrid">
+    <div class="card" data-sku="TN-CLI-001" data-cat="Database & Data"><div class="card-top"><div class="pills"><span class="sku">TN-CLI-001</span><span class="cat-pill">Database & Data</span></div><span class="price">$19.00</span></div><h3>TechNation SQLite WAL Guardian (Database & Data Tool)</h3><p>Atomic online SQLite WAL checkpointing, integrity verification, index auditing, and compressed rotation backups with zero external dependencies.</p><div class="card-foot"><a href="products/technation-sqlite-wal-guardian/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-sqlite-wal-guardian-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card" data-sku="TN-FIN-002" data-cat="Stock Trading"><div class="card-top"><div class="pills"><span class="sku">TN-FIN-002</span><span class="cat-pill">Stock Trading</span></div><span class="price">$24.00</span></div><h3>TechNation ATR Position Sizer (Stock Trading Tool)</h3><p>Deterministic volatility-adjusted position sizing, fractional Kelly scaling, and drawdown circuit-breaker calculator for systematic traders.</p><div class="card-foot"><a href="products/technation-atr-position-sizer/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-atr-position-sizer-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card" data-sku="TN-SEC-003" data-cat="Security"><div class="card-top"><div class="pills"><span class="sku">TN-SEC-003</span><span class="cat-pill">Security</span></div><span class="price">$15.00</span></div><h3>TechNation .env Secret Auditor (Security Tool)</h3><p>Zero-dependency local source scanner that detects leaked API tokens, high-entropy keys, UTF-8 BOM anomalies, and syntax errors prior to release.</p><div class="card-foot"><a href="products/technation-env-secret-auditor/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-env-secret-auditor-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card" data-sku="TN-MCP-004" data-cat="Security"><div class="card-top"><div class="pills"><span class="sku">TN-MCP-004</span><span class="cat-pill">Security</span></div><span class="price">$29.00</span></div><h3>TechNation MCP & AI Agent Permissions Auditor (Security Tool)</h3><p>Offline compliance & least-privilege security scanner for MCP & AI agent configurations. Audits local mcp.json and agent config trees for over-privileged live secret keys, unpinned endpoints, and missing approval gates.</p><div class="card-foot"><a href="products/technation-mcp-permission-auditor/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-mcp-permission-auditor-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card" data-sku="TN-API-005" data-cat="Web & DevOps"><div class="card-top"><div class="pills"><span class="sku">TN-API-005</span><span class="cat-pill">Web & DevOps</span></div><span class="price">$24.00</span></div><h3>TechNation Webhook Schema Guard (Web & DevOps Tool)</h3><p>Detect silent API & webhook payload mutations before breaking production pipelines. Infers nested JSON key-type contracts and catches removed keys or scalar type shifts.</p><div class="card-foot"><a href="products/technation-webhook-schema-guard/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-webhook-schema-guard-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card" data-sku="TN-CRON-006" data-cat="Web & DevOps"><div class="card-top"><div class="pills"><span class="sku">TN-CRON-006</span><span class="cat-pill">Web & DevOps</span></div><span class="price">$19.00</span></div><h3>TechNation CRON Heartbeat Monitor (Web & DevOps Tool)</h3><p>Local SQLite WAL heartbeat tracker that catches silent scheduled-task failures immediately. Tracks SLA intervals, duration drift, and exit codes with zero external SaaS fees.</p><div class="card-foot"><a href="products/technation-cron-heartbeat-monitor/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-cron-heartbeat-monitor-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card" data-sku="TN-DATA-007" data-cat="Database & Data"><div class="card-top"><div class="pills"><span class="sku">TN-DATA-007</span><span class="cat-pill">Database & Data</span></div><span class="price">$22.00</span></div><h3>TechNation Zero-ETL Data Profiler (Database & Data Tool)</h3><p>Instant offline dataset profiling, null-rate diagnostics, and PII redaction CLI. Profiles CSV datasets locally without uploading confidential data to cloud tools.</p><div class="card-foot"><a href="products/technation-zero-etl-data-profiler/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-zero-etl-data-profiler-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card" data-sku="TN-WEB-008" data-cat="Web & DevOps"><div class="card-top"><div class="pills"><span class="sku">TN-WEB-008</span><span class="cat-pill">Web & DevOps</span></div><span class="price">$29.00</span></div><h3>TechNation Web Security & SEO Auditor (Web & DevOps Tool)</h3><p>Client-ready diagnostic scanner for HTTP security headers, latency, and SEO tags. Audits HSTS, CSP, X-Frame-Options, meta tags, and H1 hierarchy with zero external dependencies.</p><div class="card-foot"><a href="products/technation-web-security-seo-auditor/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-web-security-seo-auditor-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card" data-sku="TN-FMS-009" data-cat="Security"><div class="card-top"><div class="pills"><span class="sku">TN-FMS-009</span><span class="cat-pill">Security</span></div><span class="price">$34.00</span></div><h3>TechNation Website File Management Security Add-on (Security Tool)</h3><p>Drop-in defense module for web file management systems: blocks path-traversal escapes, verifies upload magic-byte signatures, catches embedded webshells/double extensions, and maintains a SQLite WAL SHA-256 tamper-evident file integrity ledger.</p><div class="card-foot"><a href="products/technation-web-file-manager-security-addon/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-web-file-manager-security-addon-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card" data-sku="TN-SSL-010" data-cat="Security"><div class="card-top"><div class="pills"><span class="sku">TN-SSL-010</span><span class="cat-pill">Security</span></div><span class="price">$24.00</span></div><h3>TechNation SSL Certificate Monitor (Security Tool)</h3><p>Connects directly via Python ssl/socket to inspect X.509 certificate expiration days, subject alternative names, and TLS protocol versions across domain lists without external dependencies.</p><div class="card-foot"><a href="products/technation-ssl-cert-monitor/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-ssl-cert-monitor-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card" data-sku="TN-LOG-011" data-cat="Security"><div class="card-top"><div class="pills"><span class="sku">TN-LOG-011</span><span class="cat-pill">Security</span></div><span class="price">$29.00</span></div><h3>TechNation Log Anomaly & Brute-Force IP Extractor (Security Tool)</h3><p>Parses Nginx, Apache, and IIS access logs 100% locally to detect path traversal attempts, credential stuffing spikes, and anomalous 401/403/500 surges by source IP.</p><div class="card-foot"><a href="products/technation-log-anomaly-extractor/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-log-anomaly-extractor-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div><div class="card" data-sku="TN-CAN-012" data-cat="Security"><div class="card-top"><div class="pills"><span class="sku">TN-CAN-012</span><span class="cat-pill">Security</span></div><span class="price">$39.00</span></div><h3>TechNation Backup Diff & Ransomware Canary Guard (Security Tool)</h3><p>Plants cryptographic canary files and computes Shannon byte-entropy + SHA-256 baselines across critical directories, halting backup/cloud-sync jobs immediately if ransomware encryption or mass mutation occurs.</p><div class="card-foot"><a href="products/technation-ransomware-canary-guard/TechNation_Product_Sheet.html" target="_blank" rel="noopener" style="color:#64748B;font-size:0.76rem;font-weight:700;text-decoration:none;">Datasheet</a><a href="https://github.com/TechNation-LLC/storefront/releases/download/v1.0.0/technation-ransomware-canary-guard-v1.0.0-TechNationLLC.zip" target="_blank" rel="noopener" style="background:#0F172A;color:#FFFFFF;padding:7px 13px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.8rem;">Download Release (.zip) &rarr;</a></div></div>
   </div>
 </main>
 <footer>
   Copyright &copy; 2026 TechNation LLC. All Rights Reserved. &bull; A World of Technology. A Nation at Your Fingertips.
 </footer>
+<script>
+function filterTechNation(btn, cat) {
+  document.querySelectorAll('.filter-tab').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('#productGrid .card').forEach(function(card) {
+    if (cat === 'All Tools' || card.getAttribute('data-cat') === cat) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
 </body>
 </html>
