@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TechNation — Issue #002 | Computer Science, IT Security, Industrial Engineering &amp; AI</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(180deg, #FDE8DC 0%, #F9DEC9 40%, #F6C9AE 100%);
+    color: #0F172A;
+    line-height: 1.72;
+  }
+  h1, h2, h3, h4, .ui-sans, header, nav, footer, .kicker, .badge, .btn, .code-block, .sidebar-box {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    background: #FFFFFF;
+    padding: 20px 32px;
+    border-bottom: 4px solid #FFFFFF;
+    box-shadow: 0 5px 0 #E04F0D, 0 10px 24px rgba(15, 23, 42, 0.08);
+  }
+  .header-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .brand-left { display: flex; align-items: center; gap: 20px; }
+  .logo-img { width: 104px; height: 104px; object-fit: contain; }
+  .brand-title { margin: 0; font-size: 2.35rem; font-weight: 900; letter-spacing: -0.02em; color: #0F172A; }
+  .brand-title span { color: #E04F0D; }
+  .brand-tagline { margin: 3px 0 0 0; font-size: 1rem; font-weight: 700; color: #475569; }
+  .issue-meta { font-size: 0.78rem; font-weight: 800; color: #C2410C; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .nav-btn {
+    background: #FFF7ED;
+    border: 1px solid #FDBA74;
+    color: #C2410C;
+    padding: 8px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .nav-btn.primary { background: #E04F0D; color: #FFFFFF; border-color: #E04F0D; }
+  .discipline-strip {
+    background: #0F172A;
+    color: #F8FAFC;
+    padding: 10px 24px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+  .discipline-strip span { color: #FB923C; margin: 0 8px; }
+  main { max-width: 1260px; margin: 28px auto; padding: 0 24px 64px 24px; }
+  .sponsor-banner {
+    background: #FFFFFF;
+    border: 2px dashed #E04F0D;
+    border-radius: 14px;
+    padding: 16px 22px;
+    margin-bottom: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .sponsor-label { font-size: 0.7rem; font-weight: 900; color: #E04F0D; letter-spacing: 0.08em; text-transform: uppercase; }
+  .sponsor-banner h4 { margin: 2px 0; font-size: 1.02rem; color: #0F172A; }
+  .sponsor-banner p { margin: 0; font-size: 0.85rem; color: #475569; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .sponsor-cta {
+    background: #0F172A;
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .editorial-layout {
+    display: grid;
+    grid-template-columns: 2.15fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .editorial-layout { grid-template-columns: 1fr; } }
+  .feature-story {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 32px;
+    border: 1px solid rgba(224, 79, 13, 0.25);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    margin-bottom: 28px;
+  }
+  .kicker {
+    display: inline-block;
+    background: #FFF7ED;
+    color: #C2410C;
+    border: 1px solid #FDBA74;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .feature-story h2 { margin: 0 0 10px 0; font-size: 1.82rem; line-height: 1.22; color: #0F172A; }
+  .byline {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #64748B;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .feature-story p { margin: 0 0 16px 0; font-size: 1.03rem; color: #1E293B; }
+  .feature-story h3 { margin: 22px 0 10px 0; font-size: 1.24rem; color: #0F172A; }
+  .pull-quote {
+    border-left: 4px solid #E04F0D;
+    background: #FFF7ED;
+    padding: 14px 18px;
+    margin: 20px 0;
+    border-radius: 0 10px 10px 0;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: #7C2D12;
+  }
+  .diagram-frame {
+    background: #0F172A;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 20px 0;
+    color: #F8FAFC;
+  }
+  .diagram-caption {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.78rem;
+    color: #94A3B8;
+    margin-top: 8px;
+    text-align: center;
+  }
+  .code-block {
+    background: #0F172A;
+    color: #E2E8F0;
+    padding: 16px;
+    border-radius: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin: 16px 0;
+    border: 1px solid #334155;
+  }
+  .checklist {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .checklist li { margin-bottom: 8px; font-size: 0.96rem; }
+  .house-ad-card {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 22px;
+    border-top: 4px solid #E04F0D;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+  }
+  .house-ad-card .ad-tag {
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: #FB923C;
+    text-transform: uppercase;
+  }
+  .house-ad-card h4 { margin: 6px 0 8px 0; font-size: 1.12rem; color: #FFFFFF; }
+  .house-ad-card p { margin: 0 0 14px 0; font-size: 0.86rem; color: #CBD5E1; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+  .btn-orange {
+    display: inline-block;
+    background: #E04F0D;
+    color: #FFFFFF;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.82rem;
+  }
+  .sidebar-box {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(224, 79, 13, 0.22);
+    margin-bottom: 22px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  }
+  .sidebar-box h4 { margin: 0 0 10px 0; font-size: 1rem; color: #0F172A; border-bottom: 2px solid #FDBA74; padding-bottom: 6px; }
+  .sidebar-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #F1F5F9; font-size: 0.85rem; }
+  .sidebar-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  footer { text-align: center; padding: 28px; font-size: 0.82rem; font-weight: 700; color: #7C2D12; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand-left">
+      <img class="logo-img" src="../technation_logo.svg" alt="TechNation Logo" />
+      <div>
+        <h1 class="brand-title">Tech<span>Nation</span></h1>
+        <p class="brand-tagline">A World of Technology. A Nation at Your Fingertips.</p>
+        <div class="issue-meta">Issue #002 &bull; December 01, 2026 &bull; Industrial Systems, Cyber Defense, AI &amp; Quantitative Engineering</div>
+      </div>
+    </div>
+    <div class="nav-links"><a class="nav-btn" href="./archive.html">Past Issues</a>
+      <a class="nav-btn" href="../index.html">Software Store (12)</a>
+      <a class="nav-btn" href="../apps/index.html">Interactive Web Apps (4)</a>
+      <a class="nav-btn primary" href="../dispatch/index.html">TechNation Magazine</a>
+    </div>
+  </div>
+</header>
+<div class="discipline-strip">
+  COMPUTER SCIENCE <span>&bull;</span> INFORMATION TECHNOLOGY <span>&bull;</span> IT SECURITY <span>&bull;</span> SOFTWARE ENGINEERING <span>&bull;</span> COMMERCIAL AI DEVELOPMENT <span>&bull;</span> APPLIED QUANTITATIVE SYSTEMS
+</div>
+<main>
+  <div class="sponsor-banner">
+    <div>
+      <div class="sponsor-label">PARTNER SPONSORSHIP SLOT • ISSUE #002</div>
+      <h4>Put Your Developer Tool, Cloud Platform, or Security Product in Front of Builders</h4>
+      <p>Reserve this top-of-issue TechNation sponsorship slot. Submit your company headline, ad copy, and target URL directly at Gumroad checkout.</p>
+    </div>
+    <a class="sponsor-cta" href="https://293106186359.gumroad.com" target="_blank" rel="noopener">Book Sponsor Slot ($99/Issue) →</a>
+  </div>
+
+  <div class="editorial-layout">
+    <div>
+      <!-- FEATURE STORY 1: INDUSTRIAL AUTOMATION & PLC HISTORY + IEC 61131-3 CODE SHEET -->
+      <article class="feature-story">
+        <span class="kicker">Industrial Computer Science &amp; Control Engineering &bull; 8 Min Read</span>
+        <h2>From Hardwired Relay Cabinets to Modern PLCs: How Programmable Logic Controllers Replaced Industrial Relay Logic</h2>
+        <div class="byline">By the TechNation Systems &amp; Industrial Computing Desk &bull; Includes IEC 61131-3 Ladder &amp; Structured Text Coding Sheet</div>
+<figure style="margin:16px 0 20px 0;"><img src="https://images.unsplash.com/photo-1753715613382-dc3e8456dbc9?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="Industrial automation and programmable control system monitoring display in production" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;border:1px solid #CBD5E1;display:block;" /><figcaption style="font-family:sans-serif;font-size:0.78rem;color:#64748B;margin-top:6px;">Modern industrial automation environments pair deterministic PLC scan cycles with real-time telemetry displays. (Photo: Unsplash Editorial)</figcaption></figure>
+
+        <p>Before 1968, automating an automotive assembly line or chemical processing plant meant wiring thousands of physical electromechanical relays, mechanical cam timers, and latching coils into room-sized steel cabinets. Whenever a model year changed or a single sensor sequence needed adjustment, plant electricians spent weeks physically rewiring terminals with soldering irons and troubleshooting loose contacts one rung at a time.</p>
+
+        <p>That bottleneck sparked a landmark engineering specification from General Motors' Hydra-Matic division in 1968: a solid-state, modular industrial computer that could survive factory-floor heat, vibration, and electrical noise while allowing plant technicians to reprogram control logic in software using familiar electrical ladder diagrams. Dick Morley and Bedford Associates answered that challenge with the <strong>Modicon 084</strong>—the world's first Programmable Logic Controller (PLC).</p>
+
+        <div class="diagram-frame">
+          <svg viewBox="0 0 680 230" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PLC Deterministic Scan Cycle Architecture">
+            <rect x="4" y="4" width="672" height="222" rx="10" fill="#0F172A"/>
+            <text x="20" y="30" fill="#FB923C" font-family="monospace" font-size="13" font-weight="bold">DETERMINISTIC PLC SCAN CYCLE (IEC 61131-3 EXECUTION LOOP)</text>
+            <rect x="20" y="54" width="145" height="84" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+            <text x="32" y="80" fill="#F8FAFC" font-family="sans-serif" font-size="12" font-weight="bold">1. Input Scan</text>
+            <text x="32" y="99" fill="#94A3B8" font-family="monospace" font-size="10">Read field sensors</text>
+            <text x="32" y="114" fill="#94A3B8" font-family="monospace" font-size="10">-&gt; Input Image Table</text>
+            <line x1="165" y1="96" x2="195" y2="96" stroke="#FB923C" stroke-width="2.5"/>
+            <rect x="195" y="54" width="160" height="84" rx="8" fill="#431407" stroke="#E04F0D" stroke-width="2"/>
+            <text x="207" y="80" fill="#FDBA74" font-family="sans-serif" font-size="12" font-weight="bold">2. Logic Execution</text>
+            <text x="207" y="99" fill="#FED7AA" font-family="monospace" font-size="10">Solve Ladder / ST</text>
+            <text x="207" y="114" fill="#FED7AA" font-family="monospace" font-size="10">rungs top-to-bottom</text>
+            <line x1="355" y1="96" x2="385" y2="96" stroke="#22C55E" stroke-width="2.5"/>
+            <rect x="385" y="54" width="145" height="84" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="2"/>
+            <text x="397" y="80" fill="#F8FAFC" font-family="sans-serif" font-size="12" font-weight="bold">3. Output Scan</text>
+            <text x="397" y="99" fill="#86EFAC" font-family="monospace" font-size="10">Energize solenoids,</text>
+            <text x="397" y="114" fill="#86EFAC" font-family="monospace" font-size="10">drives &amp; contactors</text>
+            <line x1="530" y1="96" x2="555" y2="96" stroke="#A855F7" stroke-width="2.5"/>
+            <rect x="555" y="54" width="105" height="84" rx="8" fill="#1E293B" stroke="#A855F7" stroke-width="2"/>
+            <text x="565" y="80" fill="#E9D5FF" font-family="sans-serif" font-size="12" font-weight="bold">4. Watchdog</text>
+            <text x="565" y="99" fill="#C084FC" font-family="monospace" font-size="10">Comms +</text>
+            <text x="565" y="114" fill="#C084FC" font-family="monospace" font-size="10">Self-Check</text>
+            <path d="M 607 138 L 607 176 L 92 176 L 92 138" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <text x="210" y="196" fill="#CBD5E1" font-family="monospace" font-size="11">Typical Deterministic Cycle Time: 1 ms – 10 ms (Hard Real-Time)</text>
+          </svg>
+          <div class="diagram-caption">Figure 1: How a modern PLC isolates field I/O into deterministic memory tables during every scan cycle.</div>
+        </div>
+
+        <div class="pull-quote">
+          "Unlike general-purpose desktop operating systems that schedule threads nondeterministically, a PLC guarantees bounded scan-cycle execution—making real-time physical safety interlocks mathematically verifiable."
+        </div>
+
+        <h3>Quick-Reference Coding Sheet: IEC 61131-3 Ladder Logic vs. Structured Text (ST)</h3>
+        <p>Modern PLCs standardized under <strong>IEC 61131-3</strong> allow engineers to combine visual Ladder Diagrams (LD) for hardware safety interlocks with Pascal-inspired <strong>Structured Text (ST)</strong> for state machines, PID loops, and telemetry math. Below is a canonical motor start/stop seal-in circuit with thermal overload fault latching:</p>
+
+        <div class="code-block">(* ============================================================================
+   IEC 61131-3 STRUCTURED TEXT (ST) — MOTOR SEAL-IN &amp; OVERLOAD INTERLOCK
+   Equivalent to classic 3-wire Relay Ladder Logic (Start PB + Seal-In + NC Stop)
+   ============================================================================ *)
+PROGRAM Main_Conveyor_Control
+VAR_INPUT
+    bStart_PB       : BOOL;   (* Normally Open (NO) Momentary Start Pushbutton *)
+    bStop_PB_NC     : BOOL;   (* Normally Closed (NC) Stop Pushbutton - Fail-Safe *)
+    bOverload_OK_NC : BOOL;   (* Normally Closed (NC) Thermal Overload Relay *)
+    bEStop_Healthy  : BOOL;   (* Dual-Channel Safety Relay OK *)
+END_VAR
+VAR_OUTPUT
+    bMotor_Contactor : BOOL;  (* Main Motor Starter Output Coil *)
+    bFault_Beacon    : BOOL;  (* Amber Fault Indicator *)
+END_VAR
+VAR
+    tonStartDelay    : TON;   (* On-Delay Timer: 500ms pre-start warning *)
+END_VAR
+
+(* 1. Fail-Safe Interlock Evaluation: Any open NC safety contact drops coil immediately *)
+IF NOT (bStop_PB_NC AND bOverload_OK_NC AND bEStop_Healthy) THEN
+    bMotor_Contactor := FALSE;
+    bFault_Beacon    := NOT bOverload_OK_NC OR NOT bEStop_Healthy;
+ELSE
+    (* 2. Classic Seal-In Latch: (Start OR Motor_Running) AND Safety_Chain *)
+    bMotor_Contactor := (bStart_PB OR bMotor_Contactor);
+    bFault_Beacon    := FALSE;
+END_IF;
+
+(* 3. Timer Function Block Example (IEC 61131-3 Standard TON) *)
+tonStartDelay(IN := bMotor_Contactor, PT := T#500ms);
+END_PROGRAM</div>
+
+        <p><strong>Key Engineering Takeaways for IT &amp; OT Convergence:</strong> Never expose PLC programming ports (Modbus TCP port 502, EtherNet/IP, or S7comm) directly to corporate flat networks or the public internet. Place industrial controllers behind unidirectional data diodes or authenticated jump hosts with strict TLS termination and continuous configuration integrity hashing.</p>
+      </article>
+
+      <!-- FEATURE STORY 2: ACTIVE CYBER THREATS, RANSOMWARE & SYSTEM HARDENING -->
+      <article class="feature-story">
+        <span class="kicker">IT Security &amp; Defensive Cyber Operations &bull; 7 Min Read</span>
+        <h2>Anatomy of Modern Credential-Harvesting &amp; Ransomware Campaigns: How to Harden Your Environment Before Impact</h2>
+        <div class="byline">By the TechNation IT Security &amp; Threat Intelligence Desk &bull; Actionable Defensive Playbook</div>
+<figure style="margin:16px 0 20px 0;"><img src="https://images.unsplash.com/photo-1753998941540-081eed4f6397?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="Security operations workstation inspecting live system logs and defensive code" style="width:100%;max-height:340px;object-fit:cover;border-radius:14px;border:1px solid #CBD5E1;display:block;" /><figcaption style="font-family:sans-serif;font-size:0.78rem;color:#64748B;margin-top:6px;">Continuous log forensics, secret scanning, and canary entropy checks stop intrusions before cloud backups are affected. (Photo: Unsplash Editorial)</figcaption></figure>
+
+        <p>Across enterprise networks and developer workstations alike, modern intrusion campaigns rarely start with exotic zero-day exploits. Instead, threat actors overwhelmingly rely on three repeatable initial-access vectors: <strong>leaked <code>.env</code> and cloud API tokens</strong> scraped from public repositories, <strong>credential-stuffing bursts against exposed web/admin endpoints</strong>, and <strong>malicious package or phishing payloads</strong> that quietly enumerate local files before deploying high-entropy encryption routines.</p>
+
+        <div class="diagram-frame">
+          <svg viewBox="0 0 680 185" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Layered Defense Against Credential Theft and Ransomware">
+            <rect x="4" y="4" width="672" height="177" rx="10" fill="#0F172A"/>
+            <text x="20" y="28" fill="#86EFAC" font-family="monospace" font-size="12" font-weight="bold">DEFENSE-IN-DEPTH HARDENING PIPELINE (PREVENT -&gt; DETECT -&gt; ISOLATE)</text>
+            <rect x="20" y="48" width="195" height="105" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="32" y="72" fill="#38BDF8" font-family="sans-serif" font-size="11" font-weight="bold">Layer 1: Credential Hygiene</text>
+            <text x="32" y="92" fill="#E2E8F0" font-family="monospace" font-size="9.5">&bull; Strip .env secrets pre-push</text>
+            <text x="32" y="110" fill="#E2E8F0" font-family="monospace" font-size="9.5">&bull; Enforce FIDO2 / Hardware MFA</text>
+            <text x="32" y="128" fill="#E2E8F0" font-family="monospace" font-size="9.5">&bull; Rotate scoped PATs &lt;= 90d</text>
+            <rect x="242" y="48" width="195" height="105" rx="8" fill="#1E293B" stroke="#FB923C" stroke-width="1.5"/>
+            <text x="254" y="72" fill="#FB923C" font-family="sans-serif" font-size="11" font-weight="bold">Layer 2: Edge &amp; Log Telemetry</text>
+            <text x="254" y="92" fill="#E2E8F0" font-family="monospace" font-size="9.5">&bull; Block 401/403 brute-force IPs</text>
+            <text x="254" y="110" fill="#E2E8F0" font-family="monospace" font-size="9.5">&bull; Enforce HSTS + strict CSP</text>
+            <text x="254" y="128" fill="#E2E8F0" font-family="monospace" font-size="9.5">&bull; Audit TLS/X.509 expiry</text>
+            <rect x="464" y="48" width="195" height="105" rx="8" fill="#431407" stroke="#E04F0D" stroke-width="2"/>
+            <text x="476" y="72" fill="#FDBA74" font-family="sans-serif" font-size="11" font-weight="bold">Layer 3: Canary &amp; Entropy Halt</text>
+            <text x="476" y="92" fill="#FED7AA" font-family="monospace" font-size="9.5">&bull; Tripwire canary file hashes</text>
+            <text x="476" y="110" fill="#FED7AA" font-family="monospace" font-size="9.5">&bull; Shannon byte-entropy spike</text>
+            <text x="476" y="128" fill="#86EFAC" font-family="monospace" font-size="9.5">&bull; Halt cloud sync before wipe</text>
+          </svg>
+          <div class="diagram-caption">Figure 2: Stopping credential leaks and ransomware encryption before corrupted files propagate to cloud backups.</div>
+        </div>
+
+        <h3>5 Concrete Steps to Lock Down Your Workstations &amp; Servers Today</h3>
+        <ol class="checklist">
+          <li><strong>Eliminate Plaintext Secrets From Source Trees:</strong> Never store live API tokens inside tracked configuration files. Audit every workspace with pre-commit entropy checks before pushing commits.</li>
+          <li><strong>Isolate AI Agent &amp; MCP Tool Permissions:</strong> Restrict autonomous tool servers to explicit project directories and block wildcard shell or network permissions in <code>mcp.json</code>.</li>
+          <li><strong>Monitor Access Logs for Brute-Force &amp; Path-Traversal Probes:</strong> Parse Nginx, Apache, and IIS access logs locally to flag sudden spikes in HTTP <code>401/403/404</code> responses and automatically ban offending source IPs at the firewall.</li>
+          <li><strong>Deploy Cryptographic Canary Files Ahead of Backup Jobs:</strong> Encrypted ransomware payloads exhibit near-maximum Shannon byte entropy (~7.95+ bits/byte). Verifying canary SHA-256 hashes and directory entropy before running cloud syncs prevents ransomware from overwriting clean remote backups.</li>
+          <li><strong>Maintain Offline, Immutable 3-2-1 Backups:</strong> Keep at least one versioned backup copy disconnected from active write credentials so an infected workstation cannot purge historical snapshots.</li>
+        </ol>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+          <a class="btn-orange" href="https://technation-llc.github.io/storefront/" target="_blank" rel="noopener">TechNation Ransomware Canary Guard ($39) &rarr;</a>
+          <a class="btn-orange" style="background:#0F172A;" href="https://technation-llc.github.io/storefront/" target="_blank" rel="noopener">Log Anomaly &amp; Brute-Force Extractor ($29) &rarr;</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- RIGHT SIDEBAR: HOUSE ADS, LIVE QUANT TELEMETRY & MEDIA KIT -->
+    <aside>
+      <div class="house-ad-card">
+        <div class="ad-tag">TechNation Engineering Suite &bull; Featured Tool</div>
+        <h4>TechNation ATR Position Sizer (Stock Trading Tool)</h4>
+        <p>Stop sizing trades by guesswork. Compute deterministic ATR-14 volatility stops, fractional Kelly scaling, and drawdown circuit breakers in milliseconds.</p>
+        <a class="btn-orange" href="https://technation-llc.github.io/storefront/" target="_blank" rel="noopener">Get ATR Position Sizer ($24) &rarr;</a>
+      </div>
+
+      <div class="sidebar-box">
+        <h4>Live Quantitative &amp; Systems Desk</h4>
+        <div class="sidebar-item">
+          <strong>6-Strategy Trading Arena (:8004):</strong><br/>
+          Monitoring 69 equities, ETFs &amp; digital assets with ATR-14 trailing stops and automated REM causal autopsies.
+        </div>
+        <div class="sidebar-item">
+          <strong>Interactive Browser Calculators (:8005):</strong><br/>
+          Test ATR-14 sizing, local <code>.env</code> secret scanning, and JSON webhook schema validation free in your browser.
+          <br/><a href="../apps/index.html" style="color:#E04F0D;font-weight:800;text-decoration:none;">Launch Interactive Studio &rarr;</a>
+        </div>
+        <div class="sidebar-item">
+          <strong>SQLite WAL Concurrency Tip:</strong><br/>
+          Pair <code>PRAGMA journal_mode=WAL</code> with periodic <code>TRUNCATE</code> checkpoints to eliminate <code>SQLITE_BUSY</code> spikes.
+          <br/><a href="https://technation-llc.github.io/storefront/" target="_blank" rel="noopener" style="color:#E04F0D;font-weight:800;text-decoration:none;">SQLite WAL Guardian ($19) &rarr;</a>
+        </div>
+      </div>
+
+      <div class="house-ad-card" style="background:linear-gradient(135deg,#431407 0%,#7C2D12 100%);border-top-color:#FDBA74;">
+        <div class="ad-tag">AI Governance &amp; Security</div>
+        <h4>Lock Down Your AI Agents</h4>
+        <p>Audit local <code>mcp.json</code> manifests for over-privileged live API keys and unpinned endpoints with zero external dependencies.</p>
+        <a class="btn-orange" href="https://technation-llc.github.io/storefront/" target="_blank" rel="noopener">TechNation MCP Auditor ($29) &rarr;</a>
+      </div>
+
+      <div class="sidebar-box">
+        <h4>Advertise in TechNation</h4>
+        <p style="font-size:0.84rem;color:#475569;margin:0 0 12px 0;">
+          Reach software engineers, IT security practitioners, industrial automation builders, and quantitative developers.
+        </p>
+        <ul style="padding-left:18px;margin:0 0 14px 0;font-size:0.82rem;color:#334155;">
+          <li><strong>Top-of-Issue Partner Banner:</strong> $99 / Issue</li>
+          <li><strong>Includes:</strong> Custom headline, 180-char copy &amp; direct tracked link</li>
+          <li><strong>Instant Booking:</strong> Submit ad copy right at Gumroad checkout</li>
+        </ul>
+        <a class="btn-orange" style="width:100%;text-align:center;" href="https://293106186359.gumroad.com" target="_blank" rel="noopener">Reserve Sponsor Slot ($99) &rarr;</a>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer>
+  Copyright &copy; 2026 TechNation LLC. All Rights Reserved. &bull; A World of Technology. A Nation at Your Fingertips.
+</footer>
+</body>
+</html>
