@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNation — Official Software &amp; Utility Storefront</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(224, 79, 13, 0.22), transparent 48%),
+        radial-gradient(circle at 84% 28%, rgba(251, 146, 60, 0.20), transparent 52%),
+        linear-gradient(180deg, #FDE8DC 0%, #F9D5C0 45%, #F5C3A6 100%);
+      color: #0F172A;
+      min-height: 100vh;
+    }
+    header.tn-header {
+      background: #FFFFFF;
+      color: #0F172A;
+      padding: 22px 24px 20px;
+      border-bottom: 4px solid #FFFFFF;
+      box-shadow: 0 5px 0 #E04F0D, 0 10px 24px rgba(15, 23, 42, 0.08);
+      position: relative;
+    }
+    .tn-header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .tn-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .tn-logo-wrap {
+      background: #FFFFFF;
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tn-wordmark {
+      margin: 0;
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+    }
+    .tn-wordmark span {
+      color: #E04F0D;
+    }
+    .tn-tagline {
+      margin: 4px 0 0;
+      font-size: 1.04rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .tn-pill {
+      background: #FFF7ED;
+      color: #E04F0D;
+      border: 1.5px solid #E04F0D;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    main {
+      max-width: 1180px;
+      margin: 34px auto 48px;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(224, 79, 13, 0.22);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(124, 45, 18, 0.10);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .sku {
+      background: #FFF7ED;
+      color: #E04F0D;
+      border: 1px solid #FDBA74;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .price {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0F172A;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: #0F172A;
+    }
+    .card p {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #475569;
+    }
+    .card-foot {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-outline {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .btn-primary {
+      flex: 1.4;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #E04F0D;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #7C2D12;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-top: 1px solid rgba(224, 79, 13, 0.25);
+      background: rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body>
+  <header class="tn-header">
+    <div class="tn-header-inner">
+      <div class="tn-brand-left">
+        <div class="tn-logo-wrap"><img src="./technation_logo.svg" alt="TechNation Logo" style="width: 112px; height: 112px; object-fit: contain; display: block;" /></div>
+        <div>
+          <h1 class="tn-wordmark">Tech<span>Nation</span></h1>
+          <p class="tn-tagline">A World of Technology. A Nation at Your Fingertips.</p>
+        </div>
+      </div>
+      <div class="tn-pill">TechNation LLC &bull; 12 Verified Commercial Utilities</div>
+    </div>
+  </header>
+  <main>
+    <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-FIN-002</span>
+            <span class="price">$24.00</span>
+          </div>
+          <h3>TechNation Institutional ATR-14 & Kelly Risk Sizer CLI</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-atr-position-sizer/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-atr-position-sizer-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-CRON-006</span>
+            <span class="price">$19.00</span>
+          </div>
+          <h3>TechNation Dead-Man's-Switch & Cron Job Heartbeat Monitor</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-cron-heartbeat-monitor/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-cron-heartbeat-monitor-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-SEC-003</span>
+            <span class="price">$15.00</span>
+          </div>
+          <h3>TechNation Repository Secret & Dependency Hygiene Auditor</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-env-secret-auditor/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-env-secret-auditor-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-LOG-011</span>
+            <span class="price">$29.00</span>
+          </div>
+          <h3>TechNation Log Anomaly & Brute-Force IP Extractor CLI</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-log-anomaly-extractor/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-log-anomaly-extractor-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-MCP-004</span>
+            <span class="price">$29.00</span>
+          </div>
+          <h3>TechNation MCP Server & Agent Permission Auditor</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-mcp-permission-auditor/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-mcp-permission-auditor-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-CAN-012</span>
+            <span class="price">$39.00</span>
+          </div>
+          <h3>TechNation Deterministic Backup Diff & Ransomware Canary Guard</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-ransomware-canary-guard/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-ransomware-canary-guard-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-CLI-001</span>
+            <span class="price">$19.00</span>
+          </div>
+          <h3>TechNation SQLite WAL Guardian & Zero-Downtime Backup CLI</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-sqlite-wal-guardian/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-sqlite-wal-guardian-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-SSL-010</span>
+            <span class="price">$24.00</span>
+          </div>
+          <h3>TechNation SSL/TLS Certificate Expiry & Chain Monitor CLI</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-ssl-cert-monitor/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-ssl-cert-monitor-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-FMS-009</span>
+            <span class="price">$34.00</span>
+          </div>
+          <h3>TechNation Web File Management Security & Upload Integrity Add-On</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-web-file-manager-security-addon/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-web-file-manager-security-addon-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-WEB-008</span>
+            <span class="price">$29.00</span>
+          </div>
+          <h3>TechNation Website Performance, SEO & Security Header Auditor</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-web-security-seo-auditor/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-web-security-seo-auditor-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-API-005</span>
+            <span class="price">$24.00</span>
+          </div>
+          <h3>TechNation Webhook & JSON Schema Drift Guard</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-webhook-schema-guard/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-webhook-schema-guard-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="sku">TN-DATA-007</span>
+            <span class="price">$22.00</span>
+          </div>
+          <h3>TechNation Zero-ETL CSV / JSON / SQLite Profiler & Sanitizer</h3>
+          <p>A World of Technology. A Nation at Your Fingertips.</p>
+          <div class="card-foot">
+            <a class="btn-outline" href="./technation-zero-etl-data-profiler/TechNation_Product_Sheet.html" target="_blank">Datasheet</a>
+            <a class="btn-primary" href="./technation-zero-etl-data-profiler-v1.0.0-TechNationLLC.zip" download>Download Package</a>
+          </div>
+        </article></div>
+  </main>
+  <footer>
+    Copyright &copy; 2026 TechNation LLC. All Rights Reserved. &bull; A World of Technology. A Nation at Your Fingertips.
+  </footer>
+</body>
+</html>
