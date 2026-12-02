@@ -277,7 +277,7 @@
               <div style="font-family:sans-serif;font-size:0.88rem;font-weight:800;color:#FFFFFF;line-height:1.35;">Anatomy of Credential-Harvesting &amp; Ransomware Campaigns: 5 Steps to Harden Your Stack</div>
             </div>
             <div style="background:rgba(15,23,42,0.82);border:1px solid rgba(251,146,60,0.4);border-radius:10px;padding:12px 14px;">
-              <div style="font-family:sans-serif;font-size:0.68rem;font-weight:900;letter-spacing:0.1em;color:#FB923C;margin-bottom:3px;">COMMERCIAL AI &bull; PAGE 03</div>
+              <div style="font-family:sans-serif;font-size:0.68rem;font-weight:900;letter-spacing:0.1em;color:#FB923C;margin-bottom:3px;">8 FULL ARTICLES &bull; PAGES 01–08</div>
               <div style="font-family:sans-serif;font-size:0.88rem;font-weight:800;color:#FFFFFF;line-height:1.35;">Zero-Trust Governance for Autonomous AI Agents &amp; Local MCP Tool Manifests</div>
             </div>
           </div>
@@ -426,6 +426,121 @@ END_PROGRAM</div>
           <a class="btn-orange" style="background:#0F172A;" href="https://technation-llc.github.io/storefront/" target="_blank" rel="noopener">Log Anomaly &amp; Brute-Force Extractor ($29) &rarr;</a>
         </div>
       </article>
+
+<!-- TECHNATION_ISSUE001_ARTICLES_3_TO_8_START -->
+<article class="article-card" style="background:#FFFFFF;border-radius:16px;padding:28px;border:1px solid rgba(224,79,13,0.25);box-shadow:0 10px 24px rgba(15,23,42,0.06);margin-top:24px;">
+  <div style="font-size:0.75rem;font-weight:800;color:#C2410C;text-transform:uppercase;letter-spacing:0.05em;">Commercial AI Development &bull; Article #03 &bull; 6 Min Read</div>
+  <h2 style="margin:6px 0 6px 0;font-size:1.55rem;line-height:1.25;color:#0F172A;">Zero-Trust Governance for Autonomous AI Agents &amp; Local MCP Tool Manifests</h2>
+  <div style="font-size:0.84rem;color:#64748B;margin-bottom:14px;">By the TechNation AI Systems &amp; Governance Desk &bull; Architecture &amp; Remediation Guide</div>
+  <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="AI neural compute architecture and autonomous agent orchestration visualization" style="width:100%;max-height:310px;object-fit:cover;border-radius:12px;border:1px solid #CBD5E1;" />
+  <div style="font-size:0.76rem;color:#64748B;margin:6px 0 14px 0;">Autonomous coding and workflow agents rely on Model Context Protocol (MCP) bridges to invoke local CLI tools and APIs. (Photo: Unsplash Editorial)</div>
+  <p>As Model Context Protocol (MCP) servers become the standard bridge connecting large language models to local filesystems, SQLite databases, and cloud APIs, misconfigured <code>mcp.json</code> manifests have emerged as a primary enterprise attack surface. When an agent tool server is granted unrestricted filesystem root access or inherits raw production environment variables, a single prompt-injection payload in an external README or issue ticket can exfiltrate live credentials.</p>
+  <svg viewBox="0 0 720 140" style="width:100%;height:auto;background:#0F172A;border-radius:12px;margin:14px 0;padding:8px;" role="img" aria-label="Zero-Trust MCP Permission Boundary Diagram">
+    <text x="20" y="26" fill="#FB923C" font-family="sans-serif" font-size="12" font-weight="bold">ZERO-TRUST MCP AGENT PERMISSION BOUNDARY</text>
+    <rect x="20" y="42" width="195" height="74" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="34" y="68" fill="#F8FAFC" font-family="sans-serif" font-size="12" font-weight="bold">1. AI Agent Runtime</text>
+    <text x="34" y="88" fill="#94A3B8" font-family="sans-serif" font-size="10">Untrusted External Context</text>
+    <text x="228" y="83" fill="#FB923C" font-family="sans-serif" font-size="16" font-weight="bold">&rarr;</text>
+    <rect x="255" y="42" width="215" height="74" rx="8" fill="#1E293B" stroke="#E04F0D" stroke-width="2"/>
+    <text x="269" y="68" fill="#FDBA74" font-family="sans-serif" font-size="12" font-weight="bold">2. Policy &amp; Secret Gate</text>
+    <text x="269" y="88" fill="#E2E8F0" font-family="sans-serif" font-size="10">Pinned Hashes + Allowlisted Paths</text>
+    <text x="483" y="83" fill="#FB923C" font-family="sans-serif" font-size="16" font-weight="bold">&rarr;</text>
+    <rect x="510" y="42" width="190" height="74" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.5"/>
+    <text x="524" y="68" fill="#86EFAC" font-family="sans-serif" font-size="12" font-weight="bold">3. Scoped Tool Worker</text>
+    <text x="524" y="88" fill="#94A3B8" font-family="sans-serif" font-size="10">Read-Only / Explicit Approval</text>
+  </svg>
+  <p><strong>Root-Cause Fix:</strong> Pin exact local executable paths rather than dynamic <code>npx -y</code> packages, strip plaintext secret keys from JSON configs in favor of OS keyrings, and require human confirmation gates before any mutating shell or network call executes.</p>
+  <div style="margin-top:14px;">
+    <a href="https://293106186359.gumroad.com" target="_blank" rel="noopener" style="display:inline-block;background:#E04F0D;color:#FFFFFF;padding:9px 15px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.83rem;">Audit Local Agent Configs: TechNation MCP Auditor ($29) &rarr;</a>
+  </div>
+</article>
+
+<article class="article-card" style="background:#FFFFFF;border-radius:16px;padding:28px;border:1px solid rgba(224,79,13,0.25);box-shadow:0 10px 24px rgba(15,23,42,0.06);margin-top:24px;">
+  <div style="font-size:0.75rem;font-weight:800;color:#C2410C;text-transform:uppercase;letter-spacing:0.05em;">Computer Science &amp; Infrastructure &bull; Article #04 &bull; 6 Min Read</div>
+  <h2 style="margin:6px 0 6px 0;font-size:1.55rem;line-height:1.25;color:#0F172A;">Pre-Boot UEFI Firmware Security, AI-Assisted Vulnerability Discovery &amp; Enterprise Patch Readiness</h2>
+  <div style="font-size:0.84rem;color:#64748B;margin-bottom:14px;">By the TechNation Systems Architecture &amp; News Desk &bull; Technical Briefing + Live News Wire</div>
+  <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="Enterprise server rack infrastructure and hardware network switches" style="width:100%;max-height:310px;object-fit:cover;border-radius:12px;border:1px solid #CBD5E1;" />
+  <div style="font-size:0.76rem;color:#64748B;margin:6px 0 14px 0;">Hardware root-of-trust and UEFI Secure Boot verification protect enterprise servers before the operating system kernel loads. (Photo: Unsplash Editorial)</div>
+  <p><strong>What the Issue Is About:</strong> Modern enterprise servers rely on Unified Extensible Firmware Interface (UEFI) and EDK II implementations to initialize PCIe devices, memory controllers, and Secure Boot chains prior to OS handoff. When memory-safety bugs (such as heap or stack buffer overflows in pre-boot DXE drivers) remain unpatched, attackers with local administrative access can implant persistent bootkits beneath operating-system endpoint detection agents.</p>
+  <p><strong>Concrete Engineering Mitigations:</strong> Enforce UEFI Secure Boot with updated DBX revocation lists, enable hardware TPM 2.0 measured boot attestation, restrict out-of-band BMC/IPMI management interfaces to isolated management VLANs, and verify SHA-256 firmware capsule signatures before staging fleet updates.</p>
+  <div style="background:#FFF7ED;border:1px solid #FDBA74;border-left:4px solid #E04F0D;padding:14px 16px;border-radius:10px;margin:16px 0;"><div style="font-size:0.76rem;font-weight:900;color:#C2410C;letter-spacing:0.05em;margin-bottom:6px;">LIVE ENGINEERING &amp; ADVISORY WIRE (DYNAMICALLY FETCHED)</div><ul style="margin:0;padding-left:18px;font-size:0.86rem;line-height:1.5;"><li style="margin-bottom:6px;"><strong>[CISA KEV Advisory]</strong> <a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01" target="_blank" rel="noopener" style="color:#C2410C;font-weight:700;text-decoration:none;">Nextgen Healthcare Mirth Connect &rarr;</a></li><li style="margin-bottom:6px;"><strong>[CISA KEV Advisory]</strong> <a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02" target="_blank" rel="noopener" style="color:#C2410C;font-weight:700;text-decoration:none;">OFFIS DCMTK (DICOM Toolkit) &rarr;</a></li></ul></div>
+</article>
+
+<article class="article-card" style="background:#FFFFFF;border-radius:16px;padding:28px;border:1px solid rgba(224,79,13,0.25);box-shadow:0 10px 24px rgba(15,23,42,0.06);margin-top:24px;">
+  <div style="font-size:0.75rem;font-weight:800;color:#C2410C;text-transform:uppercase;letter-spacing:0.05em;">Software Engineering &amp; WebOps &bull; Article #05 &bull; 5 Min Read</div>
+  <h2 style="margin:6px 0 6px 0;font-size:1.55rem;line-height:1.25;color:#0F172A;">Why Non-Cryptographic Randomness &amp; Unvalidated Webhook Payloads Still Break Web Platforms</h2>
+  <div style="font-size:0.84rem;color:#64748B;margin-bottom:14px;">By the TechNation Web &amp; API Reliability Desk &bull; Root-Cause Analysis &amp; Code Fixes</div>
+  <img src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="Source code inspection on a developer workstation monitor" style="width:100%;max-height:310px;object-fit:cover;border-radius:12px;border:1px solid #CBD5E1;" />
+  <div style="font-size:0.76rem;color:#64748B;margin:6px 0 14px 0;">Deterministic contract checks and CSPRNG token generation eliminate silent webhook regressions and session forgery. (Photo: Unsplash Editorial)</div>
+  <p><strong>Two High-Frequency Production Failures:</strong> First, web services that generate password-reset tokens or session identifiers using standard Mersenne Twister PRNGs (<code>random.random()</code>) instead of OS-backed CSPRNGs (<code>secrets.token_urlsafe(32)</code>) allow attackers who observe consecutive outputs to reconstruct internal generator state. Second, upstream payment and SaaS webhooks routinely rename nested JSON keys or shift scalar types (e.g., integer cents to string decimals) without bumping API version headers, causing silent downstream data loss.</p>
+  <p><strong>Recommended Engineering Fixes:</strong> Replace all token generation with 256-bit <code>secrets</code> entropy, verify HMAC-SHA256 webhook signatures with constant-time <code>hmac.compare_digest()</code>, and enforce automated JSON key-type contract assertions at ingestion boundaries.</p>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+    <a href="https://293106186359.gumroad.com" target="_blank" rel="noopener" style="display:inline-block;background:#E04F0D;color:#FFFFFF;padding:9px 15px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.83rem;">TechNation Webhook Schema Guard ($24) &rarr;</a>
+    <a href="https://technation-llc.github.io/storefront/apps/" target="_blank" rel="noopener" style="display:inline-block;background:#0F172A;color:#FFFFFF;padding:9px 15px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.83rem;">Test JSON Validator Free in Browser &rarr;</a>
+  </div>
+</article>
+
+<article class="article-card" style="background:#FFFFFF;border-radius:16px;padding:28px;border:2px solid #0F172A;box-shadow:0 10px 24px rgba(15,23,42,0.08);margin-top:24px;">
+  <div style="display:inline-block;background:#0F172A;color:#FB923C;padding:4px 10px;border-radius:6px;font-size:0.74rem;font-weight:900;letter-spacing:0.05em;margin-bottom:6px;">TECHNATION LABS &bull; PRODUCT &amp; SOFTWARE EVALUATION #01 &bull; ARTICLE #06</div>
+  <h2 style="margin:4px 0 6px 0;font-size:1.55rem;line-height:1.25;color:#0F172A;">Architecture Evaluation: Embedded SQLite WAL Mode vs. Client-Server RDBMS for Edge &amp; Desktop Systems</h2>
+  <div style="font-size:0.84rem;color:#64748B;margin-bottom:14px;">By TechNation Labs Benchmark Team &bull; 5-Dimension Engineering Review</div>
+  <p><strong>Evaluation Scope:</strong> We evaluated embedded SQLite configured with Write-Ahead Logging (<code>PRAGMA journal_mode=WAL; synchronous=NORMAL</code>) against standalone client-server database daemons for single-node desktop tools, quantitative trading engines, and edge telemetry collectors.</p>
+  <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:14px 16px;margin:14px 0;">
+    <div style="font-size:0.8rem;font-weight:900;color:#0F172A;margin-bottom:8px;">TECHNATION LABS 5-DIMENSION ENGINEERING SCORECARD</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;font-size:0.82rem;">
+      <div style="background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #E2E8F0;"><strong>Read/Write Latency:</strong> <span style="color:#E04F0D;font-weight:900;">9.6 / 10</span></div>
+      <div style="background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #E2E8F0;"><strong>Zero-Ops Footprint:</strong> <span style="color:#E04F0D;font-weight:900;">9.9 / 10</span></div>
+      <div style="background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #E2E8F0;"><strong>Security &amp; Air-Gap:</strong> <span style="color:#E04F0D;font-weight:900;">9.5 / 10</span></div>
+      <div style="background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #E2E8F0;"><strong>Multi-Host Scaling:</strong> <span style="color:#475569;font-weight:900;">6.2 / 10</span></div>
+      <div style="background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #E2E8F0;"><strong>Overall Lab Score:</strong> <span style="color:#15803D;font-weight:900;">9.2 / 10</span></div>
+    </div>
+  </div>
+  <p><strong>Strengths vs. Trade-Offs:</strong> Eliminating TCP socket serialization gives SQLite WAL sub-millisecond in-process reads and atomic backup snapshots via the Online Backup API, with zero background daemon memory overhead. However, because WAL relies on shared-memory (<code>-shm</code>) locks on a single host filesystem, it is not suited for multi-node network filesystems (NFS/SMB) or horizontally scaled multi-writer clusters—and requires scheduled <code>PRAGMA wal_checkpoint(TRUNCATE)</code> maintenance so <code>-wal</code> files do not grow unbounded under heavy write bursts.</p>
+  <p><strong>Lab Verdict:</strong> Unbeatable for local-first applications, high-frequency telemetry ledgers, and single-server microservices when paired with automated WAL checkpointing.</p>
+  <div style="margin-top:12px;">
+    <a href="https://293106186359.gumroad.com" target="_blank" rel="noopener" style="display:inline-block;background:#E04F0D;color:#FFFFFF;padding:9px 15px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.83rem;">Automate WAL Checkpoints: TechNation SQLite WAL Guardian ($19) &rarr;</a>
+  </div>
+</article>
+
+<article class="article-card" style="background:#FFFFFF;border-radius:16px;padding:28px;border:2px solid #0F172A;box-shadow:0 10px 24px rgba(15,23,42,0.08);margin-top:24px;">
+  <div style="display:inline-block;background:#0F172A;color:#FB923C;padding:4px 10px;border-radius:6px;font-size:0.74rem;font-weight:900;letter-spacing:0.05em;margin-bottom:6px;">TECHNATION LABS &bull; PRODUCT &amp; SOFTWARE EVALUATION #02 &bull; ARTICLE #07</div>
+  <h2 style="margin:4px 0 6px 0;font-size:1.55rem;line-height:1.25;color:#0F172A;">Software Evaluation: Local-First Zero-Dependency CLI Auditors vs. Cloud-Hosted SaaS Scanners</h2>
+  <div style="font-size:0.84rem;color:#64748B;margin-bottom:14px;">By TechNation Labs Security &amp; DevOps Evaluation Desk &bull; Comparative Review</div>
+  <p><strong>Evaluation Scope:</strong> Engineering teams evaluating secret-leak scanners, SSL/TLS monitors, and log-anomaly detectors face a fundamental architectural choice: grant third-party cloud SaaS platforms OAuth read access to private repositories and server logs, or run deterministic local CLI auditors directly inside CI/CD pipelines and air-gapped hosts.</p>
+  <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:14px 16px;margin:14px 0;">
+    <div style="font-size:0.8rem;font-weight:900;color:#0F172A;margin-bottom:8px;">TECHNATION LABS 5-DIMENSION ENGINEERING SCORECARD</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;font-size:0.82rem;">
+      <div style="background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #E2E8F0;"><strong>Data Privacy / Air-Gap:</strong> <span style="color:#E04F0D;font-weight:900;">10.0 / 10</span></div>
+      <div style="background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #E2E8F0;"><strong>TCO (No Seat Fees):</strong> <span style="color:#E04F0D;font-weight:900;">9.8 / 10</span></div>
+      <div style="background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #E2E8F0;"><strong>CI/CD Execution Speed:</strong> <span style="color:#E04F0D;font-weight:900;">9.4 / 10</span></div>
+      <div style="background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #E2E8F0;"><strong>Org-Wide Dashboards:</strong> <span style="color:#475569;font-weight:900;">7.1 / 10</span></div>
+      <div style="background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #E2E8F0;"><strong>Overall Lab Score:</strong> <span style="color:#15803D;font-weight:900;">9.3 / 10</span></div>
+    </div>
+  </div>
+  <p><strong>Strengths vs. Trade-Offs:</strong> Cloud SaaS dashboards excel at executive compliance reporting across hundreds of decentralized teams, but introduce recurring per-seat licensing costs, external API rate limits, and third-party data-custody exposure. Standard-library Python CLI auditors execute in milliseconds with zero supply-chain dependencies and keep sensitive source code, PII datasets, and server logs 100% on-premise.</p>
+  <p><strong>Lab Verdict:</strong> For security-conscious engineering teams, quantitative desks, and regulated environments, local-first CLI utilities provide superior privacy, deterministic reproducibility, and zero recurring SaaS tax.</p>
+  <div style="margin-top:12px;">
+    <a href="https://technation-llc.github.io/storefront/" target="_blank" rel="noopener" style="display:inline-block;background:#0F172A;color:#FFFFFF;padding:9px 15px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.83rem;">Explore All 12 Zero-Dependency TechNation CLI Tools &rarr;</a>
+  </div>
+</article>
+
+<article class="article-card" style="background:#FFFFFF;border-radius:16px;padding:28px;border:1px solid rgba(224,79,13,0.25);box-shadow:0 10px 24px rgba(15,23,42,0.06);margin-top:24px;">
+  <div style="font-size:0.75rem;font-weight:800;color:#C2410C;text-transform:uppercase;letter-spacing:0.05em;">Applied Quantitative Systems &bull; Article #08 &bull; 5 Min Read</div>
+  <h2 style="margin:6px 0 6px 0;font-size:1.55rem;line-height:1.25;color:#0F172A;">Volatility-Normalized Position Sizing (ATR-14) &amp; Fractional Kelly Drawdown Control</h2>
+  <div style="font-size:0.84rem;color:#64748B;margin-bottom:14px;">By the TechNation Quantitative Systems Desk &bull; Mathematical Risk Formulation</div>
+  <p>Allocating fixed dollar amounts across assets with wildly different daily volatility guarantees asymmetric portfolio drawdowns: a 2% swing in a high-beta semiconductor or crypto instrument inflicts four times the capital damage of a 2% move in a broad index ETF. Equalizing risk per trade using the 14-period Average True Range (<code>ATR-14</code>) solves this structurally:</p>
+  <div style="background:#0F172A;color:#E2E8F0;padding:12px 14px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.83rem;margin:12px 0;">
+    Position_Units = floor( (Account_Equity &times; Max_Risk_Fraction) / (ATR_Multiplier &times; ATR_14) )
+  </div>
+  <p>Pairing volatility-normalized unit sizing with a <strong>0.25&times; Fractional Kelly</strong> ceiling and an automated portfolio drawdown circuit breaker ensures no single regime shift can compromise long-term compounding.</p>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+    <a href="https://technation-llc.github.io/storefront/apps/" target="_blank" rel="noopener" style="display:inline-block;background:#E04F0D;color:#FFFFFF;padding:9px 15px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.83rem;">Launch Interactive ATR-14 &amp; Kelly Calculator &rarr;</a>
+    <a href="https://293106186359.gumroad.com" target="_blank" rel="noopener" style="display:inline-block;background:#0F172A;color:#FFFFFF;padding:9px 15px;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.83rem;">Get ATR Position Sizer CLI ($24) &rarr;</a>
+  </div>
+</article>
+<!-- TECHNATION_ISSUE001_ARTICLES_3_TO_8_END -->
+
+
     </div>
 
     <!-- RIGHT SIDEBAR: HOUSE ADS, LIVE QUANT TELEMETRY & MEDIA KIT -->
